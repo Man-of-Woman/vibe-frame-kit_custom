@@ -35,11 +35,11 @@ AI 서비스 프로젝트는 아이디어만으로 바로 구현을 시작하면
 
 | 설치 유형 | 대상 개발 툴 | 변환 적용 및 특징 | 설치 경로 |
 | --- | --- | --- | --- |
-| **`gemini`** | **Antigravity (Google Gemini)** | 통합 규칙 원본 `./common/AGENTS.md` ➡️ `AGENTS.md` (Gemini용 치환, 15개 스킬 포함) | `~/.gemini/config` |
-| **`claude`** | **Claude (Desktop / Code CLI)** | 통합 규칙 원본 `./common/AGENTS.md` ➡️ `CLAUDE.md` (Claude용 치환, 15개 스킬 포함) | `~/.claude` |
-| **`codex`** | **Codex (Cursor 등)** | 통합 규칙 원본 `./common/AGENTS.md` ➡️ `AGENTS.md` (Codex용 치환, 15개 스킬 포함) | 설정: `~/.codex`<br>스킬: `~/.agents/skills` |
-| **`muse`** | **Muse (Muse Spark / Muse Code CLI)** | 통합 규칙 원본 `./common/AGENTS.md` ➡️ `AGENTS.md` (Muse용 치환, 15개 스킬 포함)<br>`settings.json` 보장 (`schema_version: 1`, 기존 MCP 설정 유지) | `~/.config/muse` |
-| **`opencode`** | **OpenCode** | 통합 규칙 원본 `./common/AGENTS.md` ➡️ `AGENTS.md` (OpenCode용 치환, 15개 스킬 포함) | `~/.config/opencode` |
+| **`gemini`** | **Antigravity (Google Gemini)** | 통합 규칙 원본 `./common/AGENTS.md` ➡️ `AGENTS.md` (Gemini용 치환, 16개 스킬 포함) | `~/.gemini/config` |
+| **`claude`** | **Claude (Desktop / Code CLI)** | 통합 규칙 원본 `./common/AGENTS.md` ➡️ `CLAUDE.md` (Claude용 치환, 16개 스킬 포함) | `~/.claude` |
+| **`codex`** | **Codex (Cursor 등)** | 통합 규칙 원본 `./common/AGENTS.md` ➡️ `AGENTS.md` (Codex용 치환, 16개 스킬 포함) | 설정: `~/.codex`<br>스킬: `~/.agents/skills` |
+| **`muse`** | **Muse (Muse Spark / Muse Code CLI)** | 통합 규칙 원본 `./common/AGENTS.md` ➡️ `AGENTS.md` (Muse용 치환, 16개 스킬 포함)<br>`settings.json` 보장 (`schema_version: 1`, 기존 MCP 설정 유지) | `~/.config/muse` |
+| **`opencode`** | **OpenCode** | 통합 규칙 원본 `./common/AGENTS.md` ➡️ `AGENTS.md` (OpenCode용 치환, 16개 스킬 포함) | `~/.config/opencode` |
 
 > Muse 사용법: 전역 규칙은 `~/.config/muse/AGENTS.md`, 전역 스킬은 `~/.config/muse/skills/`에 배포됩니다. Muse는 프로젝트 루트 `AGENTS.md`를 `.git` 경계까지 탐색하며 읽고, `~/.agents/skills`, `~/.claude/skills`, `~/.codex/skills`도 자동 탐색하므로 복수 툴 설치 시 스킬이 공유됩니다. 프로젝트 시작 전 `muse init`으로 생성된 `AGENTS.md`가 있으면 덮어쓰지 않고 내용을 병합하세요.
 > OpenCode 사용법: 전역 규칙은 `~/.config/opencode/AGENTS.md`, 전역 스킬은 `~/.config/opencode/skills/`에 배포됩니다. OpenCode는 전역 파일과 프로젝트 루트 `AGENTS.md`를 결합하여 읽습니다.
@@ -192,7 +192,7 @@ vibe-frame-kit_custom/
 │   ├── AGENTS.md (공통 필수 규칙을 포함한 에이전트별 통합 규칙 원본)
 │   ├── agents/
 │   │   └── routing.md (에이전트 역할 라우팅 매핑 정의)
-│   ├── skills/ (15개 AI 스킬 꾸러미)
+│   ├── skills/ (16개 AI 스킬 꾸러미)
 │   │   ├── requirements-definition/ (요구사항 정의 가이드)
 │   │   ├── function-breakdown/ (기능 분해 가이드)
 │   │   ├── mvp-planning/ (MVP 설계 가이드)
@@ -207,7 +207,8 @@ vibe-frame-kit_custom/
 │   │   ├── backlog-planning/ (스프린트 백로그 가이드)
 │   │   ├── context-map-builder/ (프로젝트 컨텍스트 관리 가이드)
 │   │   ├── test-planning-coach/ (테스트 설계 가이드)
-│   │   └── walkthrough/ (작업 완료 보고서 작성 및 PR 반영 가이드)
+│   │   ├── walkthrough/ (작업 완료 보고서 작성 및 PR 반영 가이드)
+│   │   └── pc-context-sync/ (PC 간 작업 맥락 동기화 및 핸드오프 가이드)
 │   ├── prompts/ (12개 이터레이션용 한글 프롬프트 템플릿)
 │   ├── templates/ (11개 필수 산출물 표준 마크다운 템플릿)
 │   ├── config/ (스킬 구성 및 TOML 환경 설정 파일)
@@ -228,7 +229,7 @@ vibe-frame-kit_custom/
 | **무시 설정 파일** | `.cursorignore` / `.geminiignore` / `.gitignore` | 불필요한 파일 인덱싱을 차단하여 컨텍스트 토큰을 절약하고 민감 데이터 유출을 막는 보안 필터 파일들 |
 | **프로젝트 설정** | `config.toml` / `common/config/` | 프레임워크 동작 설정 파일 및 스킬 구성 목록(`lean-skills.txt` 등) 정의 파일들 |
 | **에이전트 라우팅** | `common/agents/routing.md` | 개발의 각 절차 단계별로 필요한 에이전트 스킬 매핑 정의 문서 |
-| **AI 스킬 모음** | `common/skills/` | 기능 분해, 디버깅, 도메인 설계, 보안 점검, 완료 보고서 작성 등 15개 주요 작업에 필요한 에이전트 맞춤형 지침서(SKILL.md) 세트 |
+| **AI 스킬 모음** | `common/skills/` | 기능 분해, 디버깅, 도메인 설계, 보안 점검, 완료 보고서 작성, PC 동기화 등 16개 주요 작업에 필요한 에이전트 맞춤형 지침서(SKILL.md) 세트 |
 | **프롬프트 템플릿** | `common/prompts/` | 학습자가 에이전트와 대화를 시작할 때 복사하여 편리하게 투입 가능한 12단계 한글 프롬프트 파일들 |
 | **산출물 표준 양식** | `common/templates/` | 요구사항 정의서, MVP 설계서 등 일관성 있는 산출물 빌드를 지원하는 마크다운 템플릿 표준 양식 |
 | **수동/자동 테스트** | `common/skills/test-planning-coach/` | 단위 테스트 시나리오 작성법 및 테스트 코드 자동 생성을 위한 보조 지침 |
@@ -324,9 +325,10 @@ DATABASE_URL=postgresql://user:pass@localhost:5432/db
   powershell -ExecutionPolicy Bypass -File .\install\install.ps1 -AutoDetect -ConfigureGit
   ```
 * **일상 PC 전환**:
-  - 작업 시작 시 AI에게 *"이전 PC 핸드오프(`.context/handoff.md`)와 `.env` 상태 확인해 줘"* 요청
-  - 작업 종료 시 *"정리하고 핸드오프 작성해서 푸시해 줘"* 요청 (`pc-context-sync` 스킬 자동 동작)
-* 상세 매뉴얼은 `common/docs/pc-sync-manual.md`를 참고하세요.
+  - **작업 시작 시**: `git pull --rebase` 후 새 대화를 시작하면 전역 규칙에 따라 `.context/handoff.md`(또는 `docs/context/handoff.md`)와 `.env.example`을 **자동으로 확인**해 직전 상태와 다음 할 일을 요약합니다.
+  - **작업 종료 시**: **`핸드오프`** (또는 `"마무리해 줘"`, `"정리하고 푸시해 줘"`)를 입력하면 `pc-context-sync` 스킬이 시크릿 파일 차단 여부를 점검한 뒤 `.context/handoff.md` 갱신·커밋·푸시를 수행합니다.
+  - **맥락 유지 구조**: `.context/handoff.md`가 직전 세션의 단기 스냅샷을 유지하고, `walkthrough/` 및 Git 히스토리가 상세 이력을 누적 보관합니다.
+* 상세 매뉴얼은 [pc-sync-manual.md](common/docs/pc-sync-manual.md)를 참고하세요.
 
 ---
 
