@@ -315,6 +315,21 @@ DATABASE_URL=postgresql://user:pass@localhost:5432/db
 
 ---
 
+## 8-1. 데스크탑 ↔ 노트북 간 PC 환경 및 AI 맥락 동기화 (`pc-context-sync`)
+
+여러 PC를 오가며 개발할 때도 동일한 AI 규칙·스킬·프로젝트 핸드오프 맥락을 유지할 수 있습니다.
+
+* **자동 감지 설치 (Windows)**:
+  ```powershell
+  powershell -ExecutionPolicy Bypass -File .\install\install.ps1 -AutoDetect -ConfigureGit
+  ```
+* **일상 PC 전환**:
+  - 작업 시작 시 AI에게 *"이전 PC 핸드오프(`.context/handoff.md`)와 `.env` 상태 확인해 줘"* 요청
+  - 작업 종료 시 *"정리하고 핸드오프 작성해서 푸시해 줘"* 요청 (`pc-context-sync` 스킬 자동 동작)
+* 상세 매뉴얼은 `common/docs/pc-sync-manual.md`를 참고하세요.
+
+---
+
 ## 9. 저작권 및 라이선스 안내 (Attribution & License)
 
 * **원본 저작물 출처**: 이 프로젝트는 [PieterKim/vibe-frame-kit](https://github.com/PieterKim/vibe-frame-kit.git) 원본 저장소를 기반으로 합니다.

@@ -1,9 +1,18 @@
-param(
+﻿param(
     [Parameter(Mandatory=$false)]
     [string[]]$Tool,
 
     [Parameter(Mandatory=$false)]
-    [switch]$Interactive
+    [switch]$Interactive,
+
+    [Parameter(Mandatory=$false)]
+    [switch]$AutoDetect,
+
+    [Parameter(Mandatory=$false)]
+    [switch]$ConfigureGit,
+
+    [Parameter(Mandatory=$false)]
+    [string]$TargetHome = $HOME
 )
 
 # ==========================================================
@@ -23,6 +32,52 @@ function Write-Success {
 function Write-Fail {
     param([string]$Message)
     Write-Host "[ERROR] $Message" -ForegroundColor Red
+}
+
+function Get-DetectedTools {
+    param([string]$BaseHome)
+    $detected = @()
+    if ((Test-Path (Join-Path $BaseHome ".gemini\config")) -or (Test-Path (Join-Path $BaseHome ".gemini")) -or (Get-Command agy -ErrorAction SilentlyContinue) -or (Get-Command gemini -ErrorAction SilentlyContinue)) {
+        $detected += "gemini"
+    }
+    if ((Test-Path (Join-Path $BaseHome ".claude")) -or (Get-Command claude -ErrorAction SilentlyContinue)) {
+        $detected += "claude"
+    }
+    if ((Test-Path (Join-Path $BaseHome ".codex")) -or (Test-Path (Join-Path $BaseHome ".cursor")) -or (Get-Command codex -ErrorAction SilentlyContinue)) {
+        $detected += "codex"
+    }
+    if ((Test-Path (Join-Path $BaseHome ".config\muse")) -or (Get-Command muse -ErrorAction SilentlyContinue)) {
+        $detected += "muse"
+    }
+    if ((Test-Path (Join-Path $BaseHome ".config\opencode")) -or (Get-Command opencode -ErrorAction SilentlyContinue)) {
+        $detected += "opencode"
+    }
+    return $detected
+}
+
+function Initialize-HostEnvironment {
+    param([switch]$ApplyGitConfig)
+    $osDesc = [System.Environment]::OSVersion.VersionString
+    $arch = if (-not [string]::IsNullOrWhiteSpace($env:PROCESSOR_ARCHITECTURE)) {
+        $env:PROCESSOR_ARCHITECTURE
+    } elseif ([System.Environment]::Is64BitOperatingSystem) {
+        "X64"
+    } else {
+        "X86"
+    }
+    Write-Info "OS: $osDesc ($arch), PowerShell $($PSVersionTable.PSVersion)"
+
+    if (Get-Command git -ErrorAction SilentlyContinue) {
+        $autocrlf = (& git config --global core.autocrlf 2>$null)
+        if ($autocrlf -ne "false") {
+            if ($ApplyGitConfig) {
+                & git config --global core.autocrlf false
+                Write-Success "Configured global git core.autocrlf = false."
+            } else {
+                Write-Info "Tip: Run with -ConfigureGit to set 'git config --global core.autocrlf false' for clean Windows diffs."
+            }
+        }
+    }
 }
 
 function Safe-BackupDirectory {
@@ -241,9 +296,18 @@ $OutputEncoding = [System.Text.Encoding]::UTF8
 # ==========================================================
 
 try {
-    # Interactive checklist for tool selection if not specified
+    Initialize-HostEnvironment -ApplyGitConfig:$ConfigureGit
+
+    # Interactive checklist or auto-detect for tool selection if not specified
     $SelectedTools = @()
-    if ($null -eq $Tool -or $Tool.Count -eq 0) {
+    if ($AutoDetect -and ($null -eq $Tool -or $Tool.Count -eq 0)) {
+        $SelectedTools = @(Get-DetectedTools -BaseHome $TargetHome)
+        if ($SelectedTools.Count -eq 0) {
+            throw "No supported AI tools detected under '$TargetHome'. Pass -Tool <name> or run interactively."
+        }
+        Write-Info "Auto-detected tools: $($SelectedTools -join ', ')"
+    }
+    elseif ($null -eq $Tool -or $Tool.Count -eq 0) {
         $Options = [System.Collections.Generic.List[hashtable]]::new()
         $Options.Add(@{ Name = "Gemini (Antigravity)"; Value = "gemini"; Selected = $false })
         $Options.Add(@{ Name = "Claude (Desktop / Code CLI)"; Value = "claude"; Selected = $false })
@@ -293,7 +357,7 @@ try {
         $SkillInstallDir = ""
         switch ($CurrentTool) {
             "gemini" {
-                $InstallBaseDir = Join-Path $HOME ".gemini\config"
+                $InstallBaseDir = Join-Path $TargetHome ".gemini\config"
                 $SkillInstallDir = Join-Path $InstallBaseDir "skills"
                 $Mappings["{{AGENT_NAME}}"] = "Gemini"
                 $Mappings["{{INSTALL_PATH}}"] = "~/.gemini/config"
@@ -301,7 +365,7 @@ try {
                 $Mappings["{{RULES_FILE}}"] = "AGENTS.md"
             }
             "claude" {
-                $InstallBaseDir = Join-Path $HOME ".claude"
+                $InstallBaseDir = Join-Path $TargetHome ".claude"
                 $SkillInstallDir = Join-Path $InstallBaseDir "skills"
                 $Mappings["{{AGENT_NAME}}"] = "Claude"
                 $Mappings["{{INSTALL_PATH}}"] = "~/.claude"
@@ -309,15 +373,15 @@ try {
                 $Mappings["{{RULES_FILE}}"] = "CLAUDE.md"
             }
             "codex" {
-                $InstallBaseDir = Join-Path $HOME ".codex"
-                $SkillInstallDir = Join-Path $HOME ".agents\skills"
+                $InstallBaseDir = Join-Path $TargetHome ".codex"
+                $SkillInstallDir = Join-Path $TargetHome ".agents\skills"
                 $Mappings["{{AGENT_NAME}}"] = "Codex"
                 $Mappings["{{INSTALL_PATH}}"] = "~/.codex"
                 $Mappings["{{CONFIG_FILE}}"] = "codex.config.sample.toml"
                 $Mappings["{{RULES_FILE}}"] = "AGENTS.md"
             }
             "muse" {
-                $InstallBaseDir = Join-Path $HOME ".config/muse"
+                $InstallBaseDir = Join-Path $TargetHome ".config/muse"
                 $SkillInstallDir = Join-Path $InstallBaseDir "skills"
                 $Mappings["{{AGENT_NAME}}"] = "Muse"
                 $Mappings["{{INSTALL_PATH}}"] = "~/.config/muse"
@@ -325,7 +389,7 @@ try {
                 $Mappings["{{RULES_FILE}}"] = "AGENTS.md"
             }
             "opencode" {
-                $InstallBaseDir = Join-Path $HOME ".config/opencode"
+                $InstallBaseDir = Join-Path $TargetHome ".config/opencode"
                 $SkillInstallDir = Join-Path $InstallBaseDir "skills"
                 $Mappings["{{AGENT_NAME}}"] = "OpenCode"
                 $Mappings["{{INSTALL_PATH}}"] = "~/.config/opencode"
@@ -357,7 +421,7 @@ try {
         }
 
         # Backup existing directories
-        $DirectoriesToCopy = @("agents", "config", "prompts", "templates", "docs", "study")
+        $DirectoriesToCopy = @("agents", "config", "prompts", "templates", "docs", "study", "scripts")
         foreach ($DirName in $DirectoriesToCopy) {
             $TargetDir = Join-Path $InstallBaseDir $DirName
             if (Test-Path $TargetDir) {

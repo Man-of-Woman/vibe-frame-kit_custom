@@ -42,6 +42,7 @@ backlog_planning = "backlog-planning"
 context_mapping = "context-map-builder"
 test_planning = "test-planning-coach"
 walkthrough = "walkthrough"
+pc_sync = "pc-context-sync"
 
 
 [defaults]

@@ -18,4 +18,5 @@ backlog-planning
 context-map-builder
 test-planning-coach
 walkthrough
+pc-context-sync
 

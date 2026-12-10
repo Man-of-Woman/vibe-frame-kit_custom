@@ -161,3 +161,10 @@ DATABASE_URL=your_database_url_here
 - 시작 프롬프트는 `{{INSTALL_PATH}}/prompts/`를 사용자에게 안내합니다.
 - 개념 설명이 필요할 때만 `{{INSTALL_PATH}}/study/`를 참조합니다.
 
+## 13. PC 간 작업 맥락 동기화 및 핸드오프 규칙
+
+1. **세션 시작 시**: Git 저장소에서 작업을 시작할 때 `.context/handoff.md` 또는 `docs/context/handoff.md`가 있으면 가장 먼저 읽어 직전 PC의 진행 상태와 다음 할 일을 요약합니다. `.env.example`이 있으면 `.env` 존재 여부와 누락된 키 이름을 확인하고(실제 값은 출력 금지), 클라우드 동기화 폴더(`OneDrive`, `Google Drive`, `Dropbox`) 내부라면 `.git` 손상 위험을 안내합니다.
+2. **작업 중**: 새로운 환경변수가 추가되면 `.env.example`에도 예시 키를 함께 추가하고, 사용자별 절대 경로(`C:\Users\<이름>\...`)를 하드코딩하지 않습니다.
+3. **세션 종료 / PC 전환 시**: 사용자가 "마무리해 줘", "핸드오프", "정리하고 푸시해 줘"를 요청하면 `pc-context-sync` 스킬을 활성화하여 `.context/handoff.md`(또는 기존 `docs/context/handoff.md`)를 갱신하고 시크릿 파일 포함 여부를 점검한 뒤 안전하게 커밋·푸시합니다.
+
+
