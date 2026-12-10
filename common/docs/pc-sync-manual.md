@@ -61,13 +61,13 @@ powershell -ExecutionPolicy Bypass -File .\install.ps1 -ConfigureGit
    ```powershell
    git pull --rebase
    ```
-2. Antigravity 등 AI 에이전트를 열고 아래처럼 말합니다:
-   > *"이전 PC 작업 내용과 `.env` 상태 확인하고 이어서 진행하자."*
-3. AI가 전역 규칙에 따라 `.context/handoff.md` (또는 `docs/context/handoff.md`)와 `.env.example`을 확인해 **직전 상태와 다음 할 일**을 브리핑합니다.
+2. Antigravity 등 AI 에이전트에서 새 대화를 시작하면 전역 규칙에 따라 `.context/handoff.md` (또는 `docs/context/handoff.md`)와 `.env.example`을 **자동으로 확인**해 직전 상태와 다음 할 일을 브리핑합니다.
+   *(필요 시 `"이전 PC 작업 내용과 .env 상태 확인하고 이어서 진행하자."`처럼 요청해도 됩니다.)*
 
 ### ② 작업 마치고 다른 PC로 이동할 때
-1. AI 에이전트에게 아래처럼 말합니다:
-   > *"오늘 작업 내용 정리하고 핸드오프 작성해서 커밋·푸시해 줘."*
+1. AI 에이전트에게 공식 종료 명령어를 입력합니다:
+   > **`핸드오프`**
+   *(또는 `"마무리해 줘"`, `"정리하고 푸시해 줘"`라고 요청할 수 있습니다.)*
 2. AI가 `pc-context-sync` 스킬을 실행하여:
    - `.gitignore`에 `.env`, `*.pem`, `*.key`가 차단되어 있는지 확인
    - `.context/handoff.md`에 현재 PC, 완료 내역, 다음 할 일, 새로 추가된 `.env` 키 이름 기록

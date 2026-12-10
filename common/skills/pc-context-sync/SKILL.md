@@ -3,14 +3,17 @@ name: pc-context-sync
 description: >-
   Automatically sync project context, handoff notes, .env consistency, and Git
   state when starting or finishing work across Desktop and Laptop. Use when the
-  user starts a session in a synced repo or asks to wrap up, hand off, or switch PCs.
+  user starts a session in a synced repo or says `핸드오프` (or asks to wrap up,
+  hand off, or switch PCs).
 ---
 
 # PC Context Sync Skill
 
 Use this skill to keep project environments and AI communication context consistent across PCs without per-project boilerplate scripts.
 
-## 1. Starting Work (Context Restore)
+- **Explicit Handoff Command**: `핸드오프` (also triggered by "마무리해 줘", "정리하고 푸시해 줘")
+
+## 1. Starting Work (Context Restore — Automatic)
 1. Check `git status --short` and `git rev-parse --abbrev-ref HEAD`.
 2. If an `origin` remote exists and the working tree is clean, offer or run `git pull --rebase` so the local workspace matches the other PC.
 3. Check `.env.example` vs `.env`:
@@ -21,7 +24,7 @@ Use this skill to keep project environments and AI communication context consist
    - Completed items
    - Next immediate step
 
-## 2. Finishing Work (Handoff & Safe Push)
+## 2. Finishing Work (Handoff & Safe Push — `핸드오프`)
 1. Ensure `.gitignore` blocks `.env`, `.env.*` (except `!.env.example`), `*.pem`, and `*.key`.
 2. Determine the handoff file path:
    - Use `docs/context/handoff.md` if `docs/context/` already exists; otherwise create/update `.context/handoff.md`.
