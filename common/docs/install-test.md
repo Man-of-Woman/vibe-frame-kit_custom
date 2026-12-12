@@ -1,4 +1,4 @@
-﻿# 설치 테스트 절차
+# 설치 테스트 절차
 
 이 문서는 `vibe-frame-kit`이 실제로 설치 가능한지 확인하기 위한 테스트 절차입니다.
 
@@ -68,17 +68,19 @@ Get-Content -Encoding UTF8 {{INSTALL_PATH}}\{{RULES_FILE}} | Select-Object -Firs
 dir {{INSTALL_PATH}}\skills
 ```
 
-다음 15개 Skill 폴더가 보여야 합니다.
+다음 17개 Skill 폴더가 보여야 합니다.
 
 ```text
 ai-agent-workflow-builder
 api-service-builder
 backlog-planning
 context-map-builder
+cross-model-review
 debugging-coach
 domain-model-builder
 function-breakdown
 mvp-planning
+pc-context-sync
 project-structure-builder
 readme-report-writer
 refactoring-coach
@@ -220,17 +222,19 @@ head -n 5 {{INSTALL_PATH}}/{{RULES_FILE}}
 ls {{INSTALL_PATH}}/skills
 ```
 
-다음 15개 Skill 폴더가 보여야 합니다.
+다음 17개 Skill 폴더가 보여야 합니다.
 
 ```text
 ai-agent-workflow-builder
 api-service-builder
 backlog-planning
 context-map-builder
+cross-model-review
 debugging-coach
 domain-model-builder
 function-breakdown
 mvp-planning
+pc-context-sync
 project-structure-builder
 readme-report-writer
 refactoring-coach

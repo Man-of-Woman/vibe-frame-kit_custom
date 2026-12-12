@@ -132,6 +132,7 @@ DATABASE_URL=your_database_url_here
   - 한계점과 개선 방향
 - 수업 제출용 프로젝트라면 요구사항 문서, MVP 명세서, 테스트 결과, 오류 해결 기록, 최종 보고서도 함께 정리하도록 돕습니다.
 - 프로젝트의 `config.toml`에서 `[walkthrough].enable_generation = true`이면 작업 완료 시 `walkthrough` 스킬을 참고하여 완료 보고서 작성 절차를 진행합니다.
+- 프로젝트의 `config.toml`에서 `[cross_review].enabled = true`이면 기능 구현이나 주요 변경 완료 후 `cross-model-review` 스킬을 참고하여 지정된 검증 모델로 교차 검수를 진행합니다.
 - 프로젝트의 `config.toml`에서 `[git].auto_commit_push = true`이면 작업과 보고서 저장 후 한글 커밋 메시지 규칙을 적용한 `git add`, `commit`, `push` 명령을 안내하거나 실행 제안을 제공합니다.
 
 ## 10. 사용자와의 협업 방식

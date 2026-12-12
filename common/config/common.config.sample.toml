@@ -43,6 +43,7 @@ context_mapping = "context-map-builder"
 test_planning = "test-planning-coach"
 walkthrough = "walkthrough"
 pc_sync = "pc-context-sync"
+cross_review = "cross-model-review"
 
 
 [defaults]
@@ -102,6 +103,25 @@ enable_generation = true
 enable_metadata_logging = true
 # 보고서 저장 전 사용자에게 저장 승인을 요청할지 여부입니다. (true/false)
 require_user_approval = true
+
+[cross_review]
+# 주력 개발 모델과 다른 검증 모델로 변경 사항을 교차 검수합니다. (skills/cross-model-review 참고)
+# 교차 검수 기능 사용 여부입니다. (true/false)
+enabled = true
+# 주력 개발 모델 이름입니다. 비워 두면 에이전트가 확인 후 사용자에게 묻습니다.
+primary_model = ""
+# 검증 모델 이름입니다. primary_model과 달라야 하며, 비워 두면 검수 시작 전에 사용자에게 묻습니다.
+reviewer_model = ""
+# 검증 모델 실행 방식입니다. (auto / native / cli / manual)
+reviewer_runner = "auto"
+# reviewer_runner = "cli"일 때 실행 명령입니다. {model}, {request_file}이 치환됩니다. 예: "claude -p --model {model}"
+reviewer_command = ""
+# 다른 회사 모델/서비스로 코드를 보내는 것을 사전 허용할지 여부입니다. false이면 처음 1회 사용자 승인을 받습니다. (true/false)
+allow_external_send = false
+# 재검수 최대 횟수입니다. 초과하면 사용자에게 판단을 넘깁니다.
+max_review_rounds = 2
+# 검수 요청서와 리포트 저장 위치입니다.
+report_dir = "docs/reviews"
 
 [git]
 # 작업 대상 원격 저장소 주소입니다. 프로젝트별로 직접 기재하며, git push 유도/검증의 기준으로 사용합니다.
